@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 
-const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
+const posts = (await getCollection('posts', ({ data }) => import.meta.env.DEV || !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
 const fmt = (d: Date) => d.toISOString().slice(0, 10);
@@ -25,7 +25,7 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
       posts.map((post) => (
         <li>
           <time datetime={post.data.date.toISOString()} class="dim">{fmt(post.data.date)}</time>
-          <a href={`/posts/${post.id}/`}>{post.data.title}</a>
+          <a href={`/posts/${post.id}/`}>{post.data.title}</a>{post.data.draft && <span class="dim"> [draft]</span>}
         </li>
       ))
     }
