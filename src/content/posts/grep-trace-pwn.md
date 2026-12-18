@@ -5,9 +5,11 @@ date: 2026-12-18
 tags: [fundamentals, code-auditing]
 ---
 
-These are my notes from my talk **grep, trace, pwn**, an introduction to finding
-vulnerabilities by reading source code. If you've never audited code before, this is written
-for you.
+These are my notes from my talk **grep, trace, pwn: Source-to-Sink in 10 Minutes**, which I gave
+on 20 November 2026 at
+[cyber673's Hack The Box Meetup #6: Mini-Conference](https://cyber673.com/events/b9beeea1-6a73-412c-a994-ee8985ab94d2-hack-the-box-meetup-6-mini-conference)
+in Brunei. It's an introduction to finding vulnerabilities by reading source code. If you've
+never audited code before, this is written for you.
 
 The short version: hacking isn't magic. Most source code auditing comes down to three verbs.
 
