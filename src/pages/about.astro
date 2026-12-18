@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="about" description="About Ahmad Musaddiq Mohammad: information risk management and independent vulnerability research.">
+  <h1>about</h1>
+  <p>
+    I'm Ahmad Musaddiq Mohammad, based in Brunei. By day I work in information risk management;
+    after hours I do independent vulnerability research, mostly by reading source code.
+  </p>
+
+  <h2>highlights</h2>
+  <ul>
+    <li>NASA VDP Hall of Fame · Letter of Appreciation <span class="dim">(Bugcrowd)</span></li>
+    <li>ESA VDP · exceptional-severity finding <span class="dim">(Intigriti)</span></li>
+    <li>Infomaniak bug bounty · bounty awarded <span class="dim">(YesWeHack)</span></li>
+    <li>DEF CON 34 · Creator Stage speaker</li>
+    <li>CBCTF Brunei · 2nd place 2026 · 3rd place 2021 · finalist 2017, 2018, 2019, 2022</li>
+    <li>Cyber SEA Games 2018, Bangkok · selected for Brunei national team</li>
+  </ul>
+
+  <h2>research focus</h2>
+  <ul>
+    <li>Space and flight software security</li>
+    <li>Browser security</li>
+    <li>AI / LLM agent security</li>
+    <li>Firmware and embedded systems</li>
+  </ul>
+
+  <h2>talks</h2>
+  <p>
+    <strong>Cryptohack Badge Hacking</strong>: DEF CON 34, Creator Stage, with Do Truong Giang
+    and Arjun Suresh.
+  </p>
+  <div class="video">
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/8V5JYpMzEpo"
+      title="DEF CON 34: Cryptohack Badge Hacking"
+      loading="lazy"
+      allow="encrypted-media; picture-in-picture"
+      allowfullscreen></iframe>
+  </div>
+  <p class="talk2">
+    <strong>Build and Deploy Machine Learning Model</strong>: GDG DevFest 2020, Brunei.{' '}
+    <a href="https://www.youtube.com/watch?v=rY2bgXFWe6Y">watch</a>{' · '}
+    <a href="https://github.com/sdqmd/gdg-devfest-2020-demo">demo repo</a>
+  </p>
+
+  <h2>certifications</h2>
+  <p>CISSP · CRISC</p>
+
+  <h2>disclosure</h2>
+  <p class="dim">
+    I only write about vulnerabilities after they are fixed and the vendor or program allows
+    disclosure.
+  </p>
+
+  <h2>elsewhere</h2>
+  <ul>
+    <li><a href="https://github.com/sdqmd">GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/ahmadmusaddiq/">LinkedIn</a></li>
+    <li><a href="https://bugcrowd.com/h/ahmadm">Bugcrowd</a> · <a href="https://app.intigriti.com/profile/ahmadm">Intigriti</a> · <a href="https://yeswehack.com/hunters/ahmadm">YesWeHack</a></li>
+  </ul>
+</Base>
+
+<style>
+  .video { position: relative; aspect-ratio: 16 / 9; margin: 1rem 0 0.5rem; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .talk2 { margin-top: 1.4rem; }
+</style>

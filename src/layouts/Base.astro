@@ -1,0 +1,97 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const site = 'sdqmd';
+const { title, description = 'Research notes and beginner-friendly introductions to vulnerability research, by Ahmad Musaddiq Mohammad.' } = Astro.props;
+const pageTitle = title ? `${title} · ${site}` : `${site} · vulnerability research`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const path = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="sdqmd" href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0f0a02" />
+    <meta property="og:title" content={title ?? site} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content={title ? 'article' : 'website'} />
+  </head>
+  <body>
+    <header class="wrap site-header">
+      <a href="/" class="brand" aria-label="sdqmd home">
+        <img src="/flask.svg" alt="" width="28" height="30" />
+        <span>sdqmd</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="/" aria-current={path === '/' ? 'page' : undefined}>posts</a>
+        <a href="/about/" aria-current={path.startsWith('/about') ? 'page' : undefined}>about</a>
+        <a href="/rss.xml">rss</a>
+      </nav>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer class="wrap site-footer dim">
+      <span>© {new Date().getFullYear()} Ahmad Musaddiq Mohammad</span>
+      <span>
+        <a href="https://github.com/sdqmd">github</a> ·
+        <a href="https://www.linkedin.com/in/ahmadmusaddiq/">linkedin</a>
+      </span>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1.6rem;
+    padding-bottom: 1.6rem;
+    border-bottom: 1px dashed var(--border);
+    margin-bottom: 2.2rem;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--bright);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+  }
+  .brand img { border-radius: 0; image-rendering: pixelated; }
+  nav { display: flex; gap: 1.1rem; font-size: 0.95rem; }
+  nav a { color: var(--dim); text-decoration: none; }
+  nav a:hover, nav a[aria-current='page'] { color: var(--amber); }
+  nav a[aria-current='page']::before { content: '>'; margin-right: 0.3rem; }
+  main { flex: 1; }
+  .site-footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    padding-top: 1.4rem;
+    padding-bottom: 2rem;
+    margin-top: 3rem;
+    border-top: 1px dashed var(--border);
+  }
+  .site-footer a { color: var(--dim); }
+</style>
