@@ -30,6 +30,10 @@ const path = Astro.url.pathname;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content={title ? 'article' : 'website'} />
+    {/* Privacy-friendly visit counts (no cookies). Live site only, so local previews aren't counted. */}
+    {import.meta.env.PROD && (
+      <script is:inline data-goatcounter="https://sdqmd.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+    )}
   </head>
   <body>
     <header class="wrap site-header">
